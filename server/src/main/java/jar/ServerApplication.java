@@ -10,11 +10,11 @@ public class ServerApplication {
     public static void main(String[] args) { SpringApplication.run(ServerApplication.class, args); }
 
     @Bean
-    WebMvcConfigurer cors() {
+   WebMvcConfigurer cors(@org.springframework.beans.factory.annotation.Value("${CLIENT_URL:http://localhost:5173}") String clientUrl)  {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry r) {
-                r.addMapping("/**").allowedOrigins("http://localhost:5173");
+                r.addMapping("/**").allowedOrigins(clientUrl);
             }
         };
     }
